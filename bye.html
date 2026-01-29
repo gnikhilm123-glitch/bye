@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Unsent</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(180deg,#1a1a2e,#16213e,#0f3460);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color:#f5f5f5;
+}
+
+/* FLOATING LIGHT */
+.light{
+    position:absolute;
+    bottom:-20px;
+    font-size:14px;
+    opacity:0.5;
+    animation:rise 9s linear infinite;
+}
+@keyframes rise{
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+/* CARD */
+.card{
+    width:360px;
+    height:560px;
+    background:rgba(255,255,255,0.08);
+    border-radius:26px;
+    padding:32px;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    backdrop-filter:blur(10px);
+    box-shadow:0 30px 70px rgba(0,0,0,0.4);
+    animation:fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(10px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.text{
+    font-size:17px;
+    line-height:1.8;
+    opacity:0;
+    animation:appear 1.2s forwards;
+}
+
+@keyframes appear{
+    to{opacity:1}
+}
+
+/* BUTTON */
+button{
+    margin-top:20px;
+    align-self:center;
+    background:#ffd6e8;
+    color:#2b0033;
+    border:none;
+    padding:12px 26px;
+    border-radius:22px;
+    font-size:15px;
+    cursor:pointer;
+}
+button:hover{
+    background:#ffc1dd;
+}
+
+.small{
+    font-size:14px;
+    opacity:0.6;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="text" id="pageText"></div>
+
+    <div>
+        <button onclick="nextPage()" id="btn">Next →</button>
+        <div class="small" id="hint"></div>
+    </div>
+</div>
+
+<script>
+/* FLOATING LIGHTS */
+const symbols=["✨","🌙","•","🍃"];
+setInterval(()=>{
+    const l=document.createElement("div");
+    l.className="light";
+    l.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+    l.style.left=Math.random()*100+"vw";
+    l.style.animationDuration=7+Math.random()*4+"s";
+    document.body.appendChild(l);
+    setTimeout(()=>l.remove(),11000);
+},700);
+
+/* PAGES */
+const pages=[
+`This isn’t a goodbye filled with sadness.
+
+It’s just a quiet moment
+where I finally understand
+that some connections
+aren’t meant to stay the same forever.
+
+I’m grateful for what we shared.
+
+For the laughs,
+the comfort,
+and the moments that once felt safe.`,
+
+`Nothing here is erased —
+it’s simply being placed gently
+where it belongs.
+
+We had a Great time together,
+You made my life happier than before
+
+But I have got to understand that I am 
+unfit and notworthy for your friendship.`,
+
+`There’s no anger left.
+No need for explanations.
+
+I’m choosing peace.
+I’m letting go — softly.
+
+This letter will remain unsent.
+And that’s okay.`
+];
+
+let index=0;
+const textEl=document.getElementById("pageText");
+const btn=document.getElementById("btn");
+const hint=document.getElementById("hint");
+
+function showPage(){
+    textEl.style.opacity=0;
+    setTimeout(()=>{
+        textEl.innerHTML=pages[index].replace(/\n/g,"<br>");
+        textEl.style.opacity=1;
+    },200);
+
+    if(index===pages.length-1){
+        btn.innerText="Close";
+        hint.innerText="Some things don’t need to be sent.";
+    }else{
+        btn.innerText="Next →";
+        hint.innerText="";
+    }
+}
+
+function nextPage(){
+    if(index < pages.length-1){
+        index++;
+        showPage();
+    }else{
+        btn.style.display="none";
+        hint.innerText="Take a breath. You did enough.";
+    }
+}
+
+/* start */
+showPage();
+</script>
+
+</body>
+</html>
